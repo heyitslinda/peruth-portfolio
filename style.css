@@ -1,0 +1,363 @@
+/* RESET & BASE */
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #e5e7eb;
+  line-height: 1.6;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #020617;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  z-index: 1000;
+}
+
+nav h2 {
+  color: #38bdf8;
+  font-size: 1.4rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px; /* increased to balance larger image */
+  padding: 120px 60px;
+}
+
+.hero-text {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  margin-bottom: 18px; /* increased spacing */
+}
+
+.hero-text span {
+  color: #38bdf8;
+  position: relative;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  margin-bottom: 36px; /* more space before buttons */
+  color: #cbd5f5;
+  max-width: 480px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* HERO IMAGE */
+.hero-image img {
+  width: 360px;              /* BIGGER */
+  height: 360px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+}
+
+
+/* =========================
+   SECTIONS (GENERAL)
+========================= */
+section {
+  padding: 90px 60px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 30px;
+  font-size: 2rem;
+  color: #38bdf8;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  padding: 12px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  background: #38bdf8;
+  color: #020617;
+  transition: all 0.25s ease;
+
+  margin-top: 30px;   /* 👈 moves button down */
+  display: inline-block; /* ensures margin applies */
+}
+
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.outline {
+  background: transparent;
+  color: #38bdf8;
+  border: 2px solid #38bdf8;
+}
+
+.btn.linkedin {
+  background: #0a66c2;
+  color: #ffffff;
+}
+
+.btn.whatsapp {
+  background: #25d366;
+  color: #020617;
+}
+
+/* =========================
+   SKILLS
+========================= */
+.skills-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.skill-card {
+  background: #020617;
+  padding: 28px;
+  border-radius: 18px;
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+}
+
+/* =========================
+   PROJECTS
+========================= */
+.projects-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.project-card {
+  background: #020617;
+  padding: 22px;
+  border-radius: 18px;
+  width: 500px;
+  transition: transform 0.3s ease;
+  margin-bottom: 40px; /* 👈 adds space below each card */
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+.contact-buttons {
+  display: flex;
+  gap: 30px;        /* space BETWEEN buttons */
+  justify-content: center;
+  margin-top: 35px; /* space ABOVE buttons */
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  background: #020617;
+  padding: 22px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* =========================
+   RESPONSIVE (MOBILE)
+========================= */
+.hero {
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 85vh;
+    padding: 100px 20px 60px;
+  }
+}
+
+  @media (max-width: 768px) {
+  .contact-buttons {
+    flex-direction: row;      /* SAME as desktop */
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;          /* allows wrapping if space is tight */
+  }
+}
+
+@media (max-width: 768px) {
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-text h1 {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 28px;
+    padding: 0 10px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-text h1 {
+    font-size: 2.4rem;
+  }
+
+  nav {
+    padding: 18px 30px;
+  }
+
+  section {
+    padding: 70px 30px;
+  }
+}
+
+/* SKILL CARDS */
+.skill-group {
+  background: #020617;
+  padding: 28px 22px;
+  border-radius: 18px;
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-group:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(56, 189, 248, 0.15);
+}
+
+/* Skill titles */
+.skill-group h3 {
+  color: #38bdf8;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+/* Skill text */
+.skill-group p {
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.skill-icon {
+  font-size: 2.2rem;
+  color: #38bdf8;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+/* Slight icon animation on hover */
+.skill-group:hover .skill-icon {
+  transform: scale(1.1);
+}
+
+/* Smooth card animation */
+.skill-group {
+  background: #020617;
+  padding: 28px 22px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .projects-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  
